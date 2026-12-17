@@ -69,8 +69,8 @@ jobs:
 
           # 4. 应用内更新指向 Ditchord 仓库（GITHUB_REPOSITORY = 你的用户名/Ditchord）
           U=app/src/main/java/com/music/bitchord/data/AppUpdateChecker.kt
-          sed -i "s#kushagrasinghx/BitChord/releases/latest#${GITHUB_REPOSITORY}/releases/latest#" "$U"
-          grep -q "${GITHUB_REPOSITORY}/releases/latest" "$U" \
+          sed -i "s#repos/kushagrasinghx/BitChord/releases#repos/${GITHUB_REPOSITORY}/releases#" "$U"
+          grep -q "repos/${GITHUB_REPOSITORY}/releases" "$U" \
             || { echo "::error::update URL patch failed"; exit 1; }
 
           # 5. 应用内更新识别的 APK 文件名前缀（必须与下面的改名步骤一致）
